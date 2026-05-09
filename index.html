@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitor Dashboard</title>
+
+<style>
+body{
+    background:black;
+    color:lime;
+    font-family:monospace;
+    padding:20px;
+}
+
+h1{
+    text-shadow:0 0 10px lime;
+}
+
+.box{
+    border:1px solid lime;
+    padding:15px;
+    margin-top:20px;
+}
+
+.log{
+    margin-top:10px;
+    padding:10px;
+    background:#111;
+}
+</style>
+</head>
+
+<body>
+
+<h1>LIVE MONITOR</h1>
+
+<div class="box">
+
+<div id="status">
+STATUS : ONLINE
+</div>
+
+<div class="log" id="log">
+Loading...
+</div>
+
+</div>
+
+<script>
+
+const aktivitas = [
+"10:00 TikTok dibuka",
+"10:11 WhatsApp aktif",
+"10:15 Instagram digunakan",
+"10:20 Chrome dibuka",
+"10:25 YouTube aktif"
+];
+
+let index = 0;
+
+function updateLog(){
+
+document.getElementById("log").innerHTML =
+aktivitas[index];
+
+index++;
+
+if(index >= aktivitas.length){
+index = 0;
+}
+
+}
+
+setInterval(updateLog,2000);
+
+updateLog();
+
+</script>
+
+</body>
+</html>
